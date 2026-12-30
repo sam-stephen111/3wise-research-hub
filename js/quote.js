@@ -24,6 +24,7 @@
   var text=lines.join('\n');msg.textContent=text;copy.textContent='Copy message';
   link.href='https://wa.me/2349069340228?text='+encodeURIComponent(text);
   done.hidden=false;link.focus();
+  link.click(); // opens WhatsApp straight away; the link stays as a backup
   done.scrollIntoView({block:'center'});
  }
  document.getElementById('make').addEventListener('click',send);
