@@ -10,7 +10,18 @@
  var btn=d.querySelector('.menu-btn'),nav=d.getElementById('nav');
  function menu(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'Close':'Menu'}
  btn&&btn.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
- d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&nav.classList.contains('open')){menu(false);btn.focus()}});
+ var audience=d.querySelector('.audience-nav');
+ d.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(audience&&audience.open){audience.open=false;audience.querySelector('summary').focus();return}
+  if(nav&&nav.classList.contains('open')){menu(false);btn.focus()}
+ });
+ d.addEventListener('click',function(e){
+  if(audience&&audience.open&&!audience.contains(e.target))audience.open=false;
+ });
+ if(nav)nav.addEventListener('focusout',function(e){
+  if(audience&&e.relatedTarget&&!audience.contains(e.relatedTarget))audience.open=false;
+ });
 
  var dock=d.querySelector('.dock'),hero=d.querySelector('.hero'),last=d.querySelector('.closing');
  if(dock&&hero&&last&&'IntersectionObserver' in window){
@@ -57,33 +68,4 @@ if(!s||!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').m
 s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();l.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg');l.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
 s.addEventListener('pointerleave',function(){l.style.removeProperty('--ry');l.style.removeProperty('--rx')});
 })();
-/* service cards: equal height, stick, and settle back as the next one covers them */
-(function(){
- var c=[].slice.call(document.querySelectorAll('.stack .card'));if(!c.length)return;
- var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=0,base=92,waiting=false;
- function fit(){
-  c.forEach(function(x){x.style.height='';x.style.transform='';x.style.filter=''});
-  h=Math.max.apply(null,c.map(function(x){return x.offsetHeight}));
-  var bottom=innerWidth<1088?80:16;
-  /* a card taller than the screen sticks later, so all of its text is seen first */
-  base=Math.min(92,innerHeight-h-bottom-(c.length-1)*14);
-  c.forEach(function(x,i){x.style.height=h+'px';x.style.top=(base+i*14)+'px'});
-  draw();
- }
- function draw(){
-  waiting=false;if(calm)return;
-  var tops=c.map(function(x){return x.getBoundingClientRect().top});
-  c.forEach(function(x,i){
-   var depth=0;
-   for(var j=i+1;j<c.length;j++)depth+=Math.max(0,Math.min(1,(base+i*14+h-tops[j])/(h-14*(j-i))));
-   x.style.transform=depth?'scale('+(1-depth*.035)+')':'';
-   x.style.filter=depth?'brightness('+(1-depth*.12)+')':'';
-  });
- }
- addEventListener('scroll',function(){if(!waiting){waiting=true;requestAnimationFrame(draw)}},{passive:true});
- var w=innerWidth,t;
- /* ignore the small height changes a phone makes when its address bar hides */
- var ih=innerHeight;
- addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(innerWidth!==w||Math.abs(innerHeight-ih)>120){w=innerWidth;ih=innerHeight;fit()}},150)});
- fit();document.fonts&&document.fonts.ready.then(fit);
-})();
+
