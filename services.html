@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-URQfaT0u2Z6A+fwZUjKKxOdTjtc1fzcyi6UiVIi7+jE=' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Services: thesis, data, engineering and research | 3WISE Research Hub</title>
@@ -30,7 +30,7 @@
 <main id="main">
 <section class="hero sub compact"><div class="wrap"><h1>Pick what <span class="blue-t">you need.</span></h1>
 <p>One service or several. Tap any item to ask about it on WhatsApp.</p>
-<label class="find">Find a service<input id="find" type="search" placeholder="Try SPSS, referencing or circuit" autocomplete="off"></label></div></section>
+<label class="find">Find a service<input id="find" type="search" placeholder="Try SPSS, referencing or circuit" autocomplete="off"></label><div id="found" class="found" hidden></div></div></section>
 <div class="jump" role="navigation" aria-label="Service groups"><a href="#thesis">Thesis</a><a href="#data">Data</a><a href="#engineering">Engineering</a><a href="#organisations">Organisations</a></div>
 <div id="none" class="wrap" hidden><p style="padding-block:3rem">No service matches that word. <a class="" data-track="services-nomatch" target="_blank" rel="noopener" href="https://wa.me/2349069340228?text=Hello%203WISE%2C%20I%20would%20like%20to%20ask%20about%20your%20services.%20What%20I%20need%3A">Ask us on WhatsApp</a> and we will say whether we can help.</p></div>
 <p class="wrap" id="count" role="status" style="position:absolute;left:-999px"></p>
@@ -39,7 +39,7 @@
 <section class="closing" aria-labelledby="end-h"><div class="wrap"><div class="panel"><h2 id="end-h">Not sure which<br>one fits?</h2><p>Describe the problem and we will point you to it.</p>
 <div class="actions"><a class="btn btn-white" data-track="services-closing" target="_blank" rel="noopener" href="https://wa.me/2349069340228?text=Hello%203WISE%2C%20I%20would%20like%20to%20ask%20about%20your%20services.%20What%20I%20need%3A">Chat on WhatsApp</a><a class="btn" href="contact.html">Get a quote</a></div></div></div></section>
 </main>
-<script>(function(){var f=document.getElementById('find');f.addEventListener('input',function(){var q=f.value.trim().toLowerCase(),total=0;document.querySelectorAll('.group').forEach(function(g){var n=0,all=g.querySelector('h2').textContent.toLowerCase().indexOf(q)>-1;g.querySelectorAll('.items li').forEach(function(li){var ok=!q||all||li.textContent.replace('Ask on WhatsApp','').toLowerCase().indexOf(q)>-1;li.hidden=!ok;if(ok)n++});g.hidden=!n;total+=n});document.getElementById('none').hidden=total>0;document.getElementById('count').textContent=total+' services shown'})})()</script>
+<script src="js/search.js"></script>
 <footer><div class="wrap">
 <div class="cols">
 <div><img src="assets/logo-dark.png" width="324" height="123" alt="3WISE Research Hub" loading="lazy"><p>Research Done Right.<br>Head office: Abuja, Nigeria</p></div>
