@@ -1,0 +1,1 @@
+(function(){var b=document.querySelectorAll('.picker [data-d]'),w=document.getElementById('why'),g=document.getElementById('go');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(o){o.setAttribute('aria-pressed',o===x)});w.textContent=x.dataset.d;g.href=x.dataset.h})})})()

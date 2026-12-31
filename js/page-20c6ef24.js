@@ -1,0 +1,1 @@
+(function(){var b=document.querySelectorAll('[data-v]'),v=document.querySelectorAll('[data-view]');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(o){o.setAttribute('aria-pressed',o===x)});v.forEach(function(t){t.toggleAttribute('hidden',t.dataset.view!==x.dataset.v)})})})})()

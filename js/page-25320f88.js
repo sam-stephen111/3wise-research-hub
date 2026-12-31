@@ -1,0 +1,1 @@
+(function(){var b=document.querySelectorAll('[data-stage]'),p=document.querySelectorAll('[data-panel]');function show(i){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.stage==i)});p.forEach(function(x){x.hidden=x.dataset.panel!=i})}b.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.stage)})});show(0)})()

@@ -3,11 +3,12 @@
   var f=document.getElementById('find'),box=document.getElementById('found');
   if(!f||!box)return;
   function run(){
-    var q=f.value.trim().toLowerCase(),hits=[],total=0;
+    var q=f.value.trim().toLowerCase(),words=q.split(/\s+/),hits=[],total=0;
     document.querySelectorAll('.group').forEach(function(g){
-      var n=0,all=g.querySelector('h2').textContent.toLowerCase().indexOf(q)>-1;
+      var n=0,head=g.querySelector('h2').textContent.toLowerCase();
       g.querySelectorAll('.items li').forEach(function(li){
-        var ok=!q||all||li.textContent.replace('Ask on WhatsApp','').toLowerCase().indexOf(q)>-1;
+        var text=head+' '+li.textContent.replace('Ask on WhatsApp','').toLowerCase();
+        var ok=words.every(function(w){return text.indexOf(w)>-1}); // every word, in any order
         li.hidden=!ok;if(ok){n++;if(q)hits.push(li.querySelector('a'))}
       });
       g.hidden=!n;total+=n;
